@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alvinomoto - Bimbingan belajar yang membantu siswa belajar lebih percaya diri dan meraih prestasi.">
+<title>Alvinomoto | Bimbingan Belajar</title>
+<style>
+:root{
+  --primary:#173f8a; --secondary:#f5b700; --dark:#10213f;
+  --light:#f6f9ff; --text:#25324a; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e8edf5}
+.navbar{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.45rem;font-weight:900;color:var(--primary)}
+.logo span{color:var(--secondary)}
+.menu{display:flex;gap:28px;font-weight:700;font-size:.95rem}
+.menu a:hover{color:var(--primary)}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:800;transition:.2s}
+.btn-primary{background:var(--primary);color:white;box-shadow:0 8px 20px rgba(23,63,138,.18)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-yellow{background:var(--secondary);color:#1d2b43}
+.hero{background:linear-gradient(135deg,#eef4ff 0%,#fff 55%,#fff7db 100%);padding:86px 0 75px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.badge{display:inline-block;background:#e5edff;color:var(--primary);padding:8px 13px;border-radius:999px;font-weight:800;font-size:.85rem;margin-bottom:18px}
+h1{font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.05;color:var(--dark);margin-bottom:20px}
+h1 span{color:var(--primary)}
+.hero p{font-size:1.1rem;max-width:650px;margin-bottom:28px;color:#52627b}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:white;border-radius:28px;padding:28px;box-shadow:0 20px 55px rgba(20,48,91,.13);border:1px solid #edf1f7}
+.illustration{height:330px;border-radius:22px;background:linear-gradient(145deg,#173f8a,#3971d8);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.illustration:before,.illustration:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.illustration:before{width:240px;height:240px;top:-80px;right:-50px}
+.illustration:after{width:180px;height:180px;bottom:-70px;left:-40px}
+.student{font-size:6rem;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#f6f8fc;border-radius:14px;padding:14px;text-align:center}
+.stat strong{display:block;color:var(--primary);font-size:1.3rem}
+section{padding:78px 0}
+.section-head{text-align:center;max-width:700px;margin:0 auto 42px}
+.section-head h2{font-size:2.2rem;color:var(--dark);margin-bottom:10px}
+.section-head p{color:#66748b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:28px;border:1px solid #e7ebf2;border-radius:20px;background:#fff;box-shadow:0 8px 25px rgba(30,50,80,.05)}
+.icon{width:52px;height:52px;border-radius:15px;background:#eaf0ff;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+.card h3{color:var(--dark);margin-bottom:8px}
+.programs{background:var(--light)}
+.program{padding:28px;border-radius:20px;background:white;border:1px solid #e3e9f3}
+.program h3{color:var(--primary);font-size:1.35rem}
+.program .price{font-size:1.4rem;font-weight:900;color:var(--dark);margin:14px 0}
+.program ul{list-style:none;margin:15px 0 22px}
+.program li{margin:9px 0}.program li:before{content:"✓";color:#17884a;font-weight:900;margin-right:9px}
+.testimonial{background:var(--dark);color:#fff}
+.testimonial .section-head h2{color:#fff}
+.quote{max-width:800px;margin:auto;text-align:center;font-size:1.35rem}
+.quote strong{display:block;margin-top:18px;color:#ffd45a;font-size:1rem}
+.contact{background:#fff7db}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.contact-card{background:#fff;padding:30px;border-radius:22px;box-shadow:0 10px 30px rgba(80,65,20,.08)}
+.contact-item{padding:14px 0;border-bottom:1px solid #edf0f4}.contact-item:last-child{border:0}
+footer{background:#0b1830;color:#cbd4e4;padding:28px 0;text-align:center}
+footer strong{color:#fff}
+@media(max-width:800px){
+ .menu{display:none}.hero-grid,.contact-box{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}.hero{padding-top:55px}
+ .illustration{height:240px}.stats{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:480px){.stats{grid-template-columns:1fr}.hero-actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container navbar">
+    <a class="logo" href="#home">Alvino<span>moto</span></a>
+    <div class="menu">
+      <a href="#tentang">Tentang</a><a href="#program">Program</a><a href="#keunggulan">Keunggulan</a><a href="#kontak">Kontak</a>
+    </div>
+    <a class="btn btn-primary" href="#kontak">Daftar Sekarang</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">BIMBINGAN BELAJAR • TUMBUH • BERPRESTASI</div>
+      <h1>Belajar Lebih <span>Percaya Diri.</span><br>Prestasi Lebih Tinggi.</h1>
+      <p>Alvinomoto hadir sebagai bimbingan belajar yang membantu siswa memahami pelajaran, membangun kebiasaan belajar yang baik, dan mempersiapkan diri menghadapi ujian.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#program">Lihat Program</a>
+        <a class="btn btn-yellow" href="#kontak">Konsultasi Gratis</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="illustration"><div class="student">🎓</div></div>
+      <div class="stats">
+        <div class="stat"><strong>1-on-1</strong><small>Fokus Siswa</small></div>
+        <div class="stat"><strong>Fun</strong><small>Belajar</small></div>
+        <div class="stat"><strong>Goal</strong><small>Berprestasi</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="tentang">
+ <div class="container">
+  <div class="section-head"><h2>Tentang Alvinomoto</h2><p>Kami percaya setiap siswa memiliki potensi. Tugas kami adalah membantu menemukan cara belajar yang paling tepat untuk mengembangkannya.</p></div>
+  <div class="cards">
+   <div class="card"><div class="icon">🎯</div><h3>Berorientasi Target</h3><p>Program belajar disusun berdasarkan kebutuhan dan target akademik siswa.</p></div>
+   <div class="card"><div class="icon">🧠</div><h3>Memahami, Bukan Menghafal</h3><p>Mendorong pemahaman konsep agar siswa mampu menyelesaikan soal secara mandiri.</p></div>
+   <div class="card"><div class="icon">🌟</div><h3>Bangun Kepercayaan Diri</h3><p>Lingkungan belajar yang positif untuk membuat siswa lebih berani bertanya dan mencoba.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="programs" id="program">
+ <div class="container">
+  <div class="section-head"><h2>Program Belajar</h2><p>Pilih program yang sesuai dengan kebutuhan belajar siswa.</p></div>
+  <div class="cards">
+   <div class="program"><h3>📚 SD</h3><p>Pendampingan materi sekolah dan penguatan kemampuan dasar.</p><div class="price">Mulai dari Rp100K</div><ul><li>Matematika & Bahasa Inggris</li><li>Latihan soal</li><li>Evaluasi berkala</li></ul><a class="btn btn-primary" href="#kontak">Tanya Program</a></div>
+   <div class="program"><h3>🎓 SMP</h3><p>Penguatan konsep dan persiapan menghadapi ujian sekolah.</p><div class="price">Mulai dari Rp125K</div><ul><li>Materi inti sekolah</li><li>Strategi mengerjakan soal</li><li>Tryout & evaluasi</li></ul><a class="btn btn-primary" href="#kontak">Tanya Program</a></div>
+   <div class="program"><h3>🏆 SMA</h3><p>Persiapan akademik dan strategi menghadapi seleksi pendidikan tinggi.</p><div class="price">Mulai dari Rp150K</div><ul><li>Penguatan konsep</li><li>Latihan soal intensif</li><li>Persiapan TKA/ujian</li></ul><a class="btn btn-primary" href="#kontak">Tanya Program</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="keunggulan">
+ <div class="container">
+  <div class="section-head"><h2>Kenapa Alvinomoto?</h2><p>Belajar bukan sekadar mengejar nilai, tetapi membangun kemampuan untuk terus berkembang.</p></div>
+  <div class="cards">
+   <div class="card"><div class="icon">👨‍🏫</div><h3>Pendampingan Personal</h3><p>Perhatian lebih pada kesulitan dan kebutuhan masing-masing siswa.</p></div>
+   <div class="card"><div class="icon">📈</div><h3>Progress Terukur</h3><p>Perkembangan belajar dapat dievaluasi secara berkala bersama siswa dan orang tua.</p></div>
+   <div class="card"><div class="icon">💡</div><h3>Belajar Praktis</h3><p>Materi disampaikan dengan pendekatan yang sederhana, aplikatif, dan mudah dipahami.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="testimonial">
+ <div class="container">
+  <div class="section-head"><h2>Kata Mereka</h2><p>Contoh testimoni yang dapat diganti dengan testimoni siswa Alvinomoto.</p></div>
+  <div class="quote">“Belajar jadi lebih menyenangkan karena saya tidak hanya diberi jawaban, tetapi diajarkan cara memahami dan menemukan jawabannya sendiri.”<strong>— Siswa Alvinomoto</strong></div>
+ </div>
+</section>
+
+<section class="contact" id="kontak">
+ <div class="container contact-box">
+  <div><div class="badge">PENDAFTARAN</div><h2 style="font-size:2.4rem;color:var(--dark);margin-bottom:12px">Siap belajar bersama Alvinomoto?</h2><p>Hubungi kami untuk mendapatkan informasi jadwal, program, biaya, dan konsultasi kebutuhan belajar siswa.</p></div>
+  <div class="contact-card">
+   <div class="contact-item"><strong>📱 WhatsApp</strong><br><span>08xx-xxxx-xxxx</span></div>
+   <div class="contact-item"><strong>📍 Lokasi</strong><br><span>Isi alamat/kota bimbel</span></div>
+   <div class="contact-item"><strong>📧 Email</strong><br><span>info@alvinomoto.com</span></div>
+   <br><a class="btn btn-primary" style="width:100%;text-align:center" href="https://wa.me/6281234567890">Chat WhatsApp</a>
+  </div>
+ </div>
+</section>
+
+<footer><div class="container"><strong>Alvinomoto</strong> — Bimbingan Belajar &copy; 2026. Belajar hari ini, berprestasi esok hari.</div></footer>
+</body>
+</html>
